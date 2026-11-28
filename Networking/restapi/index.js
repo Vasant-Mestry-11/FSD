@@ -39,7 +39,7 @@ app.post('/todos', (req, res) => {
 
   todos.push(newTodo);
 
-  res.status(200).json({
+  res.status(201).json({
     message: "Todo added successfully!",
     todo: newTodo
   })
@@ -54,13 +54,20 @@ app.put('/todos/:id', (req, res) => {
 
   let index = todos.findIndex((todo) => todo.id === +id);
 
-  todos[index].title = title;
-  todos[index].completed = completed || false;
+  if (index !== -1) {
+    todos[index].title = title;
+    todos[index].completed = completed || false;
 
-  res.status(200).json({
-    message: "Todo updated successfully!",
-    todos
-  });
+    res.status(200).json({
+      message: "Todo updated successfully!",
+      todos
+    });
+  } else {
+    res.status(400).json({
+      message: 'Todo is does not exits'
+    })
+  }
+
 })
 
 // DELETE
