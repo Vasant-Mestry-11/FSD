@@ -22,4 +22,8 @@ export const typeDefs = `
     books: [Book]
   }
 
+  type Mutation {
+    addBook(title:String!, publishedYear: Int, authorId: ID!) : Book!
+  }
+
 `

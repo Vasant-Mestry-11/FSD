@@ -55,5 +55,12 @@ export const resolvers = {
     books: () => {
       return data.books
     }
+  },
+  Mutation: {
+    addBook: (parent, args, context, info) => {
+      const newBook = { ...args, id: data.books.length + 1 }
+      data.books.push(newBook)
+      return newBook
+    }
   }
 }
