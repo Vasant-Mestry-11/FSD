@@ -6,18 +6,20 @@ export const typeDefs = `
   type Author {
     id: ID!
     name: String!
+    books: [Book]
   }
 
 
-  type Books {
+  type Book {
     id: ID!
     title: String!
-    publishedYear: Int 
+    publishedYear: Int
+    author: Author
   }
 
   type Query {
     authors: [Author]
-    books: [Books ]
+    books: [Book]
   }
 
 `
