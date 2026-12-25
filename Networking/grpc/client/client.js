@@ -18,7 +18,7 @@ const CustomerService = grpc.loadPackageDefinition(packageDefinintion).CustomerS
 
 const client = new CustomerService(
   "127.0.0.1:30043",
-  grpc.ServerCredentials.createInsecure()
+  grpc.credentials.createInsecure()
 )
 
 module.exports = client;

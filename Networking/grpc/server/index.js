@@ -1,7 +1,7 @@
-const PROTO_PATH = './customers.proto';
 
 const grpc = require('@grpc/grpc-js');
 const protoLoader = require('@grpc/proto-loader');
+const PROTO_PATH = './customers.proto';
 
 
 
@@ -14,7 +14,7 @@ const packageDefinintion = protoLoader.loadSync(PROTO_PATH, {
 
 
 const customerProto = grpc.loadPackageDefinition(packageDefinintion)
- 
+
 const server = new grpc.Server();
 
 const customers = [
@@ -36,20 +36,25 @@ server.addService(customerProto.CustomerService.service, {
   getAll: (call, callback) => {
     callback(null, { customers })
   },
-  get: (call, callback) => {
+  // get: (call, callback) => {
 
-  },
-  inser: (call, callback) => {
+  // },
+  // inser: (call, callback) => {
 
-  },
-  update: (call, callback) => {
+  // },
+  // update: (call, callback) => {
 
-  },
-  remove: (call, callback) => {
+  // },
+  // remove: (call, callback) => {
 
-  },
+  // },
 });
 
-server.bind('127.0.0.1:30043', grpc.ServerCredentials.createInsecure())
-
-server.start()
+server.bindAsync('127.0.0.1:30043', grpc.ServerCredentials.createInsecure(), (err, port) => {
+  if (err) {
+    console.error(`Error starting gRPC server: ${err}`)
+  } else {
+    server.start();
+    console.log(`gRPC server is listening on ${port}`)
+  }
+})
