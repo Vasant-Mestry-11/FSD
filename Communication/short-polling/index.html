@@ -8,5 +8,19 @@
   <body>
     <h1>Short polling example</h1>
     <div id="data-container"></div>
+
+    <script>
+      async function getData() {
+        try {
+          const response = await fetch("/getData");
+          const result = await response.json();
+          document.getElementById("data-container").innerHTML = result.data;
+        } catch (error) {
+          console.log(error);
+        }
+      }
+
+      getData();
+    </script>
   </body>
 </html>
