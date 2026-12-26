@@ -20,7 +20,13 @@
         }
       }
 
-      getData();
+      function shortPolling() {
+        setInterval(() => {
+          getData();
+        }, 5000);
+      }
+
+      shortPolling();
     </script>
   </body>
 </html>
