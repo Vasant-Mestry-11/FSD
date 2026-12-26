@@ -10,15 +10,19 @@
     <div id="data-container"></div>
 
     <script>
-      async function getData() {
+      async function getData(lastData) {
         try {
-          const response = await fetch("/getData");
+          const response = await fetch(`/getData?lastData=${lastData}`);
           const result = await response.json();
           document.getElementById("data-container").innerHTML = result.data;
+          getData(result.data);
         } catch (error) {
           console.log(error);
+          // please handle error scenarios
         }
       }
+
+      getData();
     </script>
   </body>
 </html>
