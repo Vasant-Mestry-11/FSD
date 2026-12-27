@@ -6,6 +6,16 @@
     <title>SSE</title>
   </head>
   <body>
-    <script></script>
+    <div id="sse-data"></div>
+
+    <script>
+      const eventSource = new EventSource("/sse");
+
+      eventSource.onmessage = (event) => {
+        console.log(event.data);
+        const sseRef = document.getElementById("sse-data");
+        sseRef.innerHTML += `<p>${event.data}</p>`;
+      };
+    </script>
   </body>
 </html>
