@@ -33,7 +33,7 @@ app.get('/updateData', (req, res) => {
   }
 
   res.send({
-    success: "Data u[dated successfully"
+    success: "Data updated successfully"
   })
 })
 
